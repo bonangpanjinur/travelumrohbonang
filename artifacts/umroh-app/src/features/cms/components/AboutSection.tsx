@@ -9,12 +9,19 @@ interface AboutFeature {
   title: string;
 }
 
+interface AboutPartner {
+  initials: string;
+  name: string;
+  role: string;
+}
+
 interface AboutSettings {
   title: string;
   title_highlight: string;
   description: string;
   image_url: string;
   features: AboutFeature[];
+  partners: AboutPartner[];
 }
 
 const fallbackAbout: AboutSettings = {
@@ -29,6 +36,7 @@ const fallbackAbout: AboutSettings = {
     { icon: "users", title: "10,000+ Jemaah Puas" },
     { icon: "star", title: "Rating 4.9/5" },
   ],
+  partners: [],
 };
 
 const AboutSection = () => {
@@ -52,6 +60,7 @@ const AboutSection = () => {
         ...fallbackAbout,
         ...value,
         features: Array.isArray(value.features) ? value.features : fallbackAbout.features,
+        partners: Array.isArray(value.partners) ? value.partners : fallbackAbout.partners,
       });
     };
 
@@ -127,6 +136,43 @@ const AboutSection = () => {
             </div>
           </motion.div>
         </div>
+
+        {about.partners.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 border-t border-primary-foreground/15 pt-10"
+          >
+            <div className="text-center mb-8">
+              <span className="text-xs font-semibold text-gold uppercase tracking-[0.24em]">
+                Mitra Pendukung
+              </span>
+              <h3 className="text-2xl md:text-3xl font-display font-bold text-primary-foreground mt-2">
+                Bersama Mitra Berpengalaman
+              </h3>
+              <p className="text-primary-foreground/70 text-sm mt-3 max-w-2xl mx-auto">
+                Perjalanan ibadah Anda didukung oleh perusahaan dan layanan yang berpengalaman di bidangnya.
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
+              {about.partners.map((partner) => (
+                <div
+                  key={partner.name}
+                  className="flex items-center gap-4 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5"
+                >
+                  <div className="w-14 h-14 shrink-0 rounded-xl bg-gold text-primary flex items-center justify-center font-display font-bold text-lg shadow-lg">
+                    {partner.initials}
+                  </div>
+                  <div>
+                    <h4 className="text-primary-foreground font-semibold">{partner.name}</h4>
+                    <p className="text-primary-foreground/70 text-sm mt-1">{partner.role}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
     </section>
   );
